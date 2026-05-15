@@ -45,7 +45,7 @@ export const movies: Movie[] = [
     rating: 8.1,
     genres: ['ماجراجویی', 'فانتزی'],
     poster: poster('Movies Wallpaper Collection_YasDL.com (13).jpg'),
-    backdrop: poster('Movies Wallpaper Collection_YasDL.com (14).jpg'),
+    backdrop: poster('Movies Wallpaper Collection_YasDL.com (100).jpg'),
     description:
       'قهرمانی که همه چیز را از دست داده، فرصتی برای شروعی تازه پیدا می‌کند—اما با بهایی سنگین.',
   },
@@ -56,8 +56,8 @@ export const movies: Movie[] = [
     durationMin: 98,
     rating: 7.2,
     genres: ['علمی‌تخیلی', 'هیجان‌انگیز'],
-    poster: poster('Movies Wallpaper Collection_YasDL.com (15).jpg'),
-    backdrop: poster('Movies Wallpaper Collection_YasDL.com (16).jpg'),
+    poster: poster('Movies Wallpaper Collection_YasDL.com (101).jpg'),
+    backdrop: poster('Movies Wallpaper Collection_YasDL.com (102).jpg'),
     description:
       'در دنیایی نزدیک به فروپاشی، یک تصمیم کوچک می‌تواند آینده‌ی همه را تغییر دهد.',
   },
@@ -68,8 +68,8 @@ export const movies: Movie[] = [
     durationMin: 116,
     rating: 7.9,
     genres: ['عاشقانه', 'درام'],
-    poster: poster('Movies Wallpaper Collection_YasDL.com (17).jpg'),
-    backdrop: poster('Movies Wallpaper Collection_YasDL.com (18).jpg'),
+    poster: poster('Movies Wallpaper Collection_YasDL.com (103).jpg'),
+    backdrop: poster('Movies Wallpaper Collection_YasDL.com (104).jpg'),
     description:
       'نامه‌هایی که هرگز فرستاده نشدند، رازهایی را فاش می‌کنند که زندگی دو نفر را برای همیشه عوض می‌کند.',
   },
@@ -80,8 +80,8 @@ export const movies: Movie[] = [
     durationMin: 105,
     rating: 7.1,
     genres: ['تریلر', 'معمایی'],
-    poster: poster('Movies Wallpaper Collection_YasDL.com (19).jpg'),
-    backdrop: poster('Movies Wallpaper Collection_YasDL.com (20).jpg'),
+    poster: poster('Movies Wallpaper Collection_YasDL.com (105).jpg'),
+    backdrop: poster('Movies Wallpaper Collection_YasDL.com (106).jpg'),
     description:
       'وقتی نمایش تمام می‌شود، تازه حقیقت شروع می‌شود. هر کس چیزی برای پنهان کردن دارد.',
   },
@@ -92,8 +92,8 @@ export const movies: Movie[] = [
     durationMin: 112,
     rating: 7.6,
     genres: ['اکشن', 'جنایی'],
-    poster: poster('Movies Wallpaper Collection_YasDL.com (21).jpg'),
-    backdrop: poster('Movies Wallpaper Collection_YasDL.com (22).jpg'),
+    poster: poster('Movies Wallpaper Collection_YasDL.com (107).jpg'),
+    backdrop: poster('Movies Wallpaper Collection_YasDL.com (108).jpg'),
     description:
       'یک تعقیب‌وگریز نفس‌گیر در شهری که هیچ‌کس به هیچ‌کس اعتماد ندارد.',
   },
@@ -104,8 +104,8 @@ export const movies: Movie[] = [
     durationMin: 101,
     rating: 6.9,
     genres: ['ترسناک', 'معمایی'],
-    poster: poster('Movies Wallpaper Collection_YasDL.com (23).jpg'),
-    backdrop: poster('Movies Wallpaper Collection_YasDL.com (24).jpg'),
+    poster: poster('Movies Wallpaper Collection_YasDL.com (109).jpg'),
+    backdrop: poster('Movies Wallpaper Collection_YasDL.com (110).jpg'),
     description:
       'خانه‌ای قدیمی، صدایی که شنیده نمی‌شود و رازهایی که نمی‌خواهند فاش شوند.',
   },
@@ -116,8 +116,8 @@ export const movies: Movie[] = [
     durationMin: 128,
     rating: 8.0,
     genres: ['درام', 'زندگی‌نامه'],
-    poster: poster('Movies Wallpaper Collection_YasDL.com (25).jpg'),
-    backdrop: poster('Movies Wallpaper Collection_YasDL.com (26).jpg'),
+    poster: poster('Movies Wallpaper Collection_YasDL.com (111).jpg'),
+    backdrop: poster('Movies Wallpaper Collection_YasDL.com (112).jpg'),
     description:
       'روایت یک زندگی پر فراز و نشیب؛ وقتی باد شمالی می‌وزد، همه چیز تغییر می‌کند.',
   },
@@ -128,8 +128,8 @@ export const movies: Movie[] = [
     durationMin: 94,
     rating: 7.0,
     genres: ['هیجان‌انگیز', 'اکشن'],
-    poster: poster('Movies Wallpaper Collection_YasDL.com (27).jpg'),
-    backdrop: poster('Movies Wallpaper Collection_YasDL.com (28).jpg'),
+    poster: poster('Movies Wallpaper Collection_YasDL.com (113).jpg'),
+    backdrop: poster('Movies Wallpaper Collection_YasDL.com (114).jpg'),
     description:
       'وقتی زمان کم است، باید انتخاب کنی: نجات یک نفر یا نجات همه؟',
   },
@@ -140,8 +140,8 @@ export const movies: Movie[] = [
     durationMin: 118,
     rating: 7.3,
     genres: ['درام', 'معمایی'],
-    poster: poster('Movies Wallpaper Collection_YasDL.com (29).jpg'),
-    backdrop: poster('Movies Wallpaper Collection_YasDL.com (30).jpg'),
+    poster: poster('Movies Wallpaper Collection_YasDL.com (115).jpg'),
+    backdrop: poster('Movies Wallpaper Collection_YasDL.com (116).jpg'),
     description:
       'یک پرونده‌ی قدیمی با اولین برف سال دوباره زنده می‌شود و همه را درگیر می‌کند.',
   },
@@ -152,10 +152,9 @@ export const movies: Movie[] = [
     durationMin: 103,
     rating: 6.8,
     genres: ['جنایی', 'تریلر'],
-    poster: poster('Movies Wallpaper Collection_YasDL.com (31).jpg'),
-    backdrop: poster('Movies Wallpaper Collection_YasDL.com (32).jpg'),
+    poster: poster('Movies Wallpaper Collection_YasDL.com (117).jpg'),
+    backdrop: poster('Movies Wallpaper Collection_YasDL.com (118).jpg'),
     description:
       'وقتی همه‌چیز واضح به‌نظر می‌رسد، نقطه‌ی کور همان‌جایی‌ست که حقیقت پنهان شده.',
   },
 ]
-

@@ -1,13 +1,31 @@
 {
-  "name": "2",
+  "name": "lite-movie",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "A modern, Persian-first movie browsing UI built with React, TypeScript, Vite and Tailwind CSS. Features dark/light theme, responsive layout, animated interactions, and mock authentication.",
   "type": "module",
+  "license": "MIT",
+  "author": "realark4",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/realark4/LiteMovie.git"
+  },
+  "keywords": [
+    "react",
+    "typescript",
+    "vite",
+    "tailwindcss",
+    "movie",
+    "persian",
+    "rtl",
+    "dark-mode",
+    "framer-motion"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint ."
   },
   "dependencies": {
     "@fontsource/vazirmatn": "^5.2.8",
