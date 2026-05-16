@@ -82,7 +82,7 @@ export function RegisterPage() {
               onSubmit={async (e) => {
                 e.preventDefault()
                 try {
-                  await api.post('/auth/register', {
+                  await api.post('/api/auth/register', {
                     first_name,
                     last_name,
                     username,

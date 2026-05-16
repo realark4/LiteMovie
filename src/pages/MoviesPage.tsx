@@ -15,7 +15,7 @@ export function MoviesPage() {
   const [movies, setMovies] = useState<any[]>([])
 
   useEffect(() => {
-    api.get('/movies').then(setMovies).catch(() => {})
+    api.get('/api/movies').then(setMovies).catch(() => {})
   }, [])
 
   const filtered = useMemo(() => {

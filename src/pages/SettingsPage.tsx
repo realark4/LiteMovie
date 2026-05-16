@@ -13,7 +13,7 @@ export function SettingsPage() {
         <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
           <img
             src={`https://api.dicebear.com/9.x/avataaars/svg?seed=${user?.username || 'user'}`}
-            alt={`${user?.first_name} ${user?.last_name}` ?? 'کاربر'}
+            alt={user ? `${user.first_name} ${user.last_name}` : 'کاربر'}
             className="size-20 rounded-3xl border border-zinc-200 bg-white dark:border-white/10"
             loading="lazy"
           />

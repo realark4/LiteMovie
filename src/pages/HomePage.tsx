@@ -13,7 +13,7 @@ export function HomePage() {
   const [movies, setMovies] = useState<any[]>([])
 
   useEffect(() => {
-    api.get('/movies').then(data => {
+    api.get('/api/movies').then(data => {
       setMovies(data)
       if (data.length > 0) setHero(data[0])
     }).catch(() => {})
@@ -89,53 +89,72 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          {continues.map((item, idx) => {
-            const movie = movies[idx % movies.length]
-            return (
-              <motion.article 
-                key={item.title} 
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: idx * 0.1 }}
-                whileHover={{ scale: 1.03, y: -4 }}
-                className="group relative overflow-hidden rounded-[28px] border border-zinc-200 bg-white/70 shadow-soft backdrop-blur dark:border-white/10 dark:bg-midnight-850/40 dark:shadow-midnight"
+        {movies.length === 0 ? (
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            {continues.map((item) => (
+              <div
+                key={item.title}
+                className="group relative overflow-hidden rounded-[28px] border border-zinc-200 bg-white/70 shadow-soft backdrop-blur dark:border-white/10 dark:bg-midnight-850/40 dark:shadow-midnight min-h-[220px] animate-pulse"
               >
-                <img
-                  src={movie.poster}
-                  alt=""
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-500 group-hover:scale-110"
-                />
                 <div className={`absolute inset-0 ${item.tint}`} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <div className="relative p-4 h-full flex flex-col justify-end min-h-[220px]">
-                  <div className="absolute top-4 right-4">
-                    {item.badge ? (
-                      <div className="inline-flex rounded-full bg-lavender-600 px-3 py-1 text-xs font-semibold text-white">
-                        {item.badge}
-                      </div>
-                    ) : null}
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-white">{item.title}</div>
-                    <div className="mt-1 text-xs text-white/80">{item.subtitle}</div>
-                  </div>
-                  <div className="mt-4 flex items-center justify-between">
-                    <div className="text-xs text-white/80">{item.xp ?? '10XP'}</div>
-                    <Link
-                      to={`/movies/${movie.id}`}
-                      className="rounded-xl bg-white/20 px-3 py-2 text-xs text-white hover:bg-white/30 backdrop-blur focus:outline-none focus:ring-4 focus:ring-white/10"
-                    >
-                      ادامه
-                    </Link>
-                  </div>
+                  <div className="text-sm font-semibold text-white">{item.title}</div>
+                  <div className="mt-1 text-xs text-white/80">{item.subtitle}</div>
                 </div>
-                <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 opacity-0 transition group-hover:opacity-100" />
-              </motion.article>
-            )
-          })}
-        </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            {continues.map((item, idx) => {
+              const movie = movies[idx % movies.length]
+              if (!movie) return null
+              return (
+                <motion.article
+                  key={item.title}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: idx * 0.1 }}
+                  whileHover={{ scale: 1.03, y: -4 }}
+                  className="group relative overflow-hidden rounded-[28px] border border-zinc-200 bg-white/70 shadow-soft backdrop-blur dark:border-white/10 dark:bg-midnight-850/40 dark:shadow-midnight"
+                >
+                  <img
+                    src={movie.poster}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-500 group-hover:scale-110"
+                  />
+                  <div className={`absolute inset-0 ${item.tint}`} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                  <div className="relative p-4 h-full flex flex-col justify-end min-h-[220px]">
+                    <div className="absolute top-4 right-4">
+                      {item.badge ? (
+                        <div className="inline-flex rounded-full bg-lavender-600 px-3 py-1 text-xs font-semibold text-white">
+                          {item.badge}
+                        </div>
+                      ) : null}
+                    </div>
+                    <div>
+                      <div className="text-sm font-semibold text-white">{item.title}</div>
+                      <div className="mt-1 text-xs text-white/80">{item.subtitle}</div>
+                    </div>
+                    <div className="mt-4 flex items-center justify-between">
+                      <div className="text-xs text-white/80">{item.xp ?? '10XP'}</div>
+                      <Link
+                        to={`/movies/${movie.id}`}
+                        className="rounded-xl bg-white/20 px-3 py-2 text-xs text-white hover:bg-white/30 backdrop-blur focus:outline-none focus:ring-4 focus:ring-white/10"
+                      >
+                        ادامه
+                      </Link>
+                    </div>
+                  </div>
+                  <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10 opacity-0 transition group-hover:opacity-100" />
+                </motion.article>
+              )
+            })}
+          </div>
+        )}
       </section>
     </motion.div>
   )
