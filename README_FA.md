@@ -1,44 +1,51 @@
 <div dir="rtl" align="right">
 
 <p align="center">
-  <img src="public/favicon.svg" alt="لوگوی لایت‌مووی" width="64" height="64" />
+  <img src="public/favicon.svg" alt="لوگوی لایت‌مووی" width="80" height="80" />
 </p>
 
 <h1 align="center">🎬 لایت‌مووی — ویستا</h1>
 
 <p align="center">
   <strong>یک تجربه‌ی مدرن و شیک برای مرور فیلم‌ها</strong><br/>
-  ساخته‌شده با React · TypeScript · Vite · Tailwind CSS · Framer Motion
+  React · TypeScript · FastAPI · Tailwind CSS · Framer Motion
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/react-19-61DAFB?logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/fastapi-0.110+-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/typescript-6-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/vite-8-646CFF?logo=vite&logoColor=white" alt="Vite" />
   <img src="https://img.shields.io/badge/tailwindcss-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind" />
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License" />
 </p>
 
+<p align="center">
+  <a href="README.md">🌐 English Documentation</a>
+</p>
+
 ---
 
 ## 📖 درباره‌ی پروژه
 
-**لایت‌مووی** (ویستا) یه پلتفرم کامل و حرفه‌ای برای مرور فیلم و سریاله. تمرکز اصلی روی طراحی پریمیوم، حالت تاریک OLED، انیمیشن‌های نرم و پشتیبانی کامل از راست‌به‌چپ (RTL) برای زبان فارسیه. این پروژه از یه دمو فرانت‌اند به یک اپلیکیشن فول‌استک تبدیل شده که قدرت گرفته از بک‌اند **FastAPI** و دیتابیس **SQLite** هست و احراز هویت واقعی و دانلود امن رو ارائه میده.
+**لایت‌مووی** یه پلتفرم کامل و حرفه‌ای برای مرور فیلم و سریاله. طراحی پریمیوم با حالت تاریک OLED، انیمیشن‌های نرم و پشتیبانی کامل از راست‌به‌چپ (RTL) برای زبان فارسی.
+
+این پروژه از یه دمو فرانت‌اند به یک **اپلیکیشن فول‌استک** تبدیل شده — با بک‌اند **FastAPI** و دیتابیس **SQLite**، احراز هویت واقعی JWT و لینک‌های دانلود امن.
 
 ---
 
 ## ✨ امکانات
 
 | ویژگی | توضیح |
-|---|---|
-| 🌙 **حالت تاریک / روشن** | دارک‌مود مشکی OLED با لهجه‌ی بنفش لوندر؛ لایت‌مود تمیز و روشن. تنظیمات توی مرورگر ذخیره می‌شه. |
+| --- | --- |
+| 🌙 **حالت تاریک / روشن** | دارک‌مود مشکی OLED با لهجه‌ی بنفش لوندر؛ لایت‌مود تمیز. ذخیره در مرورگر. |
 | 🎬 **کاتالوگ فیلم** | ۱۲ فیلم دمو با پوستر، بک‌دراپ، امتیاز، ژانر و توضیحات فارسی. |
 | 🔍 **جستجوی زنده** | فیلتر لحظه‌ای روی اسم فیلم‌ها با هماهنگ‌سازی URL. |
 | 🧭 **مسیریابی چندصفحه‌ای** | خانه، کشف، فیلم‌ها، جزئیات فیلم، پروفایل و تنظیمات — همه SPA. |
-| 🔐 **احراز هویت واقعی** | لاگین بر پایه JWT با محافظت کامل روت‌های بک‌اند و فرانت‌اند. |
-| 🎨 **لایه‌بندی واکنش‌گرا** | سایدبار، تاپ‌بار و ریل سمت چپ خودشون رو با هر سایز صفحه وفق می‌دن. توی موبایل drawer باز می‌شه. |
+| 🔐 **احراز هویت JWT** | ثبت‌نام و ورود واقعی با محافظت کامل روت‌های API و UI. |
+| 🎨 **لایه‌بندی واکنش‌گرا** | سایدبار، تاپ‌بار و ریل سمت چپ با هر سایز صفحه وفق پیدا می‌کنن. |
 | ⚡ **انیمیشن‌های نرم** | ترنزیشن بین صفحات، هاور روی کارت‌ها و نمایش تدریجی با Framer Motion. |
-| 🪟 **گلاسمورفیسم** | بلور پس‌زمینه، پنل‌های نیمه‌شفاف و گرادیان‌های لایه‌ای در تمام اپ. |
+| 🪟 **گلاسمورفیسم** | بلور پس‌زمینه، پنل‌های نیمه‌شفاف و گرادیان‌های لایه‌ای. |
 | 📱 **اول موبایل** | از ۳۲۰ پیکسل تا نمایشگرهای ۴K عالی کار می‌کنه. |
 | 🇮🇷 **فارسی RTL** | لایه‌بندی راست‌به‌چپ بومی با فونت وزیرمتن. |
 
@@ -48,47 +55,57 @@
 
 ### پیش‌نیازها
 
-- **Node.js** نسخه ۱۸ به بالا
-- **npm** نسخه ۹ به بالا (یا pnpm / yarn)
-
-### نصب و راه‌اندازی
+- **Node.js** نسخه ۱۸ به بالا &nbsp;/&nbsp; **npm** نسخه ۹ به بالا
+- **Python** نسخه ۳.۱۰ به بالا
 
 </div>
 
+### ۱ · کلون کردن ریپو
+
 ```bash
-# ۱. کلون کردن ریپو
 git clone https://github.com/realark4/LiteMovie.git
 cd LiteMovie
-
-# ۲. راه‌اندازی بک‌اند
-cd backend
-python -m venv venv
-# ویندوز: venv\Scripts\activate
-# لینوکس/مک: source venv/bin/activate
-pip install -r requirements.txt
-python init_db.py
-uvicorn main:app --reload --port 8000
-# بک‌اند روی آدرس http://localhost:8000 بالا میاد
-
-# ۳. راه‌اندازی فرانت‌اند (در ترمینال جدید)
-cd ..
-npm install
-npm run dev
-# فرانت‌اند روی آدرس http://localhost:5173 بالا میاد
 ```
 
-### بیلد نهایی
-
-</div>
+### ۲ · راه‌اندازی بک‌اند
 
 ```bash
-npm run build       # بیلد پروداکشن
-npm run preview     # مشاهده‌ی بیلد نهایی
+cd backend
+python -m venv venv
+
+# ویندوز
+venv\Scripts\activate
+
+# لینوکس / مک
+source venv/bin/activate
+
+pip install -r requirements.txt
+python init_db.py            # پر کردن دیتابیس اولیه
+uvicorn main:app --reload --port 8000
 ```
 
-<div dir="rtl" align="right">
+> بک‌اند روی آدرس **http://localhost:8000** بالا میاد
+
+### ۳ · راه‌اندازی فرانت‌اند (ترمینال جدید)
+
+```bash
+cd ..          # برگشت به ریشه پروژه
+npm install
+npm run dev
+```
+
+> فرانت‌اند روی آدرس **http://localhost:5173** بالا میاد
+
+### ۴ · بیلد نهایی
+
+```bash
+npm run build
+npm run preview     # پیش‌نمایش بیلد
+```
 
 ---
+
+<div dir="rtl" align="right">
 
 ## 🗂 ساختار پروژه
 
@@ -97,23 +114,26 @@ npm run preview     # مشاهده‌ی بیلد نهایی
 ```
 LiteMovie/
 ├── backend/
-│   ├── api/                  # روت‌های FastAPI (auth, movies, ...)
+│   ├── api/                  # روت‌های FastAPI (auth, movies, …)
 │   ├── models/               # مدل‌های دیتابیس SQLite
 │   ├── services/             # منطق برنامه و لینک‌های دانلود
 │   ├── main.py               # نقطه ورود بک‌اند
-│   └── database.py           # اتصال به دیتابیس
+│   ├── database.py           # اتصال به دیتابیس
+│   └── init_db.py            # اسکریپت پر کردن دیتابیس
 ├── public/
 │   ├── favicon.svg           # آیکون اپ
 │   └── posters/              # پوسترهای فیلم‌ها
 ├── src/
 │   ├── auth/                 # مدیریت نشست و احراز هویت
 │   ├── components/           # کامپوننت‌های مشترک
-│   ├── pages/                # صفحات اپ (۸ صفحه)
+│   ├── hooks/                # هوک‌های سفارشی React
+│   ├── layout/               # AppShell و ناوبری
+│   ├── pages/                # صفحات اپ
 │   ├── router/               # محافظ مسیرها (RequireAuth)
-│   ├── theme/                # سیستم تم (دارک/لایت)
+│   ├── theme/                # سیستم تم (دارک / لایت)
 │   ├── App.tsx               # تعریف مسیرها
 │   ├── main.tsx              # نقطه ورود فرانت‌اند
-│   └── index.css             # استایل‌های عمومی
+│   └── index.css             # استایل‌های عمومی + Tailwind
 ├── tailwind.config.ts        # تنظیمات Tailwind
 ├── vite.config.ts            # تنظیمات Vite
 ├── package.json              # وابستگی‌های فرانت‌اند
@@ -126,7 +146,7 @@ LiteMovie/
 
 ## 🔑 احراز هویت
 
-اپلیکیشن اکنون از ثبت‌نام و ورود واقعی پشتیبانی می‌کند. می‌توانید یک حساب جدید بسازید. توکن‌های JWT به‌صورت امن ذخیره می‌شوند و برای دسترسی به بخش‌های محافظت‌شده (مثل دانلود فیلم و مشاهده پروفایل) استفاده می‌شوند. دیتابیس اولیه با اسکریپت `init_db.py` با چند کاربر نمونه پر می‌شود.
+اپلیکیشن از **ثبت‌نام و ورود واقعی** پشتیبانی می‌کنه. توکن‌های JWT به‌صورت امن ذخیره می‌شن و برای دسترسی به بخش‌های محافظت‌شده (مثل دانلود فیلم و پروفایل) استفاده می‌شن. با اسکریپت `init_db.py` دیتابیس با چند کاربر نمونه پر می‌شه.
 
 ---
 
@@ -135,38 +155,43 @@ LiteMovie/
 ### پالت رنگی
 
 | توکن | هگز | کاربرد |
-|---|---|---|
+| --- | --- | --- |
 | `midnight-950` | `#000000` | مشکی خالص OLED |
+| `midnight-900` | `#050505` | سطح تاریک اصلی |
+| `ink-900` | `#101827` | پس‌زمینه کارت‌ها |
 | `neon-violet` | `#8356FF` | رنگ اصلی برند |
 | `neon-cyan` | `#22D3EE` | لهجه‌ی ثانویه |
-| `lavender-600` | `#8356FF` | دکمه‌ها و المان‌های تعاملی |
+| `neon-rose` | `#F43F5E` | رنگ خطر / سینمایی |
 
 ### تایپوگرافی
 
-- **اصلی:** [وزیرمتن](https://github.com/rastikerdar/vazirmatn) — فونت فارسی زیبا و حرفه‌ای
-- **فال‌بک:** system-ui, Segoe UI, Roboto
+| فونت | نقش |
+| --- | --- |
+| [وزیرمتن](https://github.com/rastikerdar/vazirmatn) | اصلی — فارسی / عربی |
+| system-ui, Segoe UI, Roboto | فال‌بک |
 
 ---
 
 ## 🛠 تکنولوژی‌ها
 
 | لایه | تکنولوژی | نسخه |
-|---|---|---|
+| --- | --- | --- |
 | **بک‌اند** | FastAPI | ۰.۱۱۰+ |
-| **دیتابیس** | SQLite | - |
+| **دیتابیس** | SQLite + SQLAlchemy | — |
 | **کتابخونه UI** | React | ۱۹ |
 | **زبان** | TypeScript / Python | ۶ / ۳.۱۰+ |
 | **باندلر** | Vite | ۸ |
 | **استایل** | Tailwind CSS | ۴ |
 | **انیمیشن** | Framer Motion | ۱۲ |
+| **مسیریابی** | React Router | ۷ |
 
 ---
 
 ## 📜 دستورات
 
 | دستور | توضیح |
-|---|---|
-| `npm run dev` | اجرای سرور دولوپمنت با HMR |
+| --- | --- |
+| `npm run dev` | اجرای سرور توسعه با HMR |
 | `npm run build` | تایپ‌چک و بیلد پروداکشن |
 | `npm run preview` | پیش‌نمایش بیلد نهایی |
 | `npm run lint` | اجرای ESLint |
@@ -187,13 +212,13 @@ LiteMovie/
 
 ## 🤝 مشارکت
 
-خوشحال می‌شیم اگه بخوای مشارکت کنی! کافیه:
+خوشحال می‌شیم اگه بخوای مشارکت کنی!
 
-1. ریپو رو فورک کن
-2. یه branch جدید بساز (`git checkout -b feature/ویژگی-جدید`)
-3. تغییراتت رو کامیت کن (`git commit -m 'Add amazing feature'`)
-4. پوش کن (`git push origin feature/ویژگی-جدید`)
-5. یه Pull Request باز کن
+1. ریپو رو **فورک** کن
+2. یه branch جدید بساز — `git checkout -b feature/amazing-feature`
+3. تغییراتت رو کامیت کن — `git commit -m 'Add amazing feature'`
+4. پوش کن — `git push origin feature/amazing-feature`
+5. یه **Pull Request** باز کن
 
 ---
 
