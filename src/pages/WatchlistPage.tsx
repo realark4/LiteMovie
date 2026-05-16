@@ -1,8 +1,15 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { movies } from '../data/movies'
+import { api } from '../api'
 
 export function WatchlistPage() {
-  const list = movies.slice(0, 6)
+  const [list, setList] = useState<any[]>([])
+
+  useEffect(() => {
+    api.get('/movies').then(data => {
+      setList(data.slice(0, 6))
+    }).catch(() => {})
+  }, [])
 
   return (
     <div className="space-y-5">

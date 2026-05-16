@@ -39,3 +39,21 @@ public/posters/
 
 # Misc
 *.tsbuildinfo
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+backend/venv/
+
+# SQLite
+*.db
+*.sqlite3
+*.sqlite

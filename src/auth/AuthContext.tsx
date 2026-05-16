@@ -5,7 +5,8 @@ import { useAuth } from './auth'
 
 type AuthApi = {
   user: User | null
-  login: (email: string) => void
+  loading: boolean
+  setUser: (user: User | null) => void
   logout: () => void
 }
 

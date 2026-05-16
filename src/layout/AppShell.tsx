@@ -1,8 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { ThemeToggle } from '../components/ThemeToggle'
-import { friends } from '../data/mock'
 import { useAuthContext } from '../auth/AuthContext'
 import { useThemeContext } from '../theme/ThemeContext'
 
@@ -17,11 +16,9 @@ function PageTitle() {
           ? 'فیلم‌ها'
           : pathname.startsWith('/watchlist')
           ? 'لیست تماشا'
-          : pathname.startsWith('/profile')
-            ? 'پروفایل'
-            : pathname.startsWith('/settings')
-              ? 'تنظیمات'
-              : 'ویستا'
+          : pathname.startsWith('/settings')
+            ? 'تنظیمات'
+            : 'ویستا'
   return <div className="text-sm font-extrabold text-zinc-900 dark:text-white">{title}</div>
 }
 
@@ -67,9 +64,9 @@ function Drawer({
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const active =
-    'rounded-2xl bg-lavender-50 px-4 py-3 text-zinc-900 dark:bg-white/10 dark:text-white'
+    'rounded-2xl bg-lavender-50 px-4 py-3 text-zinc-900 dark:bg-midnight-800 dark:text-white'
   const idle =
-    'rounded-2xl px-4 py-3 text-zinc-600 hover:bg-zinc-50 dark:text-zinc-200 dark:hover:bg-white/10'
+    'rounded-2xl px-4 py-3 text-zinc-600 hover:bg-zinc-50 dark:text-zinc-200 dark:hover:bg-midnight-700'
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `flex items-center gap-3 ${isActive ? active : idle}`
@@ -92,10 +89,6 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         <Icon name="heart" />
         لیست تماشا
       </NavLink>
-      <NavLink to="/profile" className={linkClass} onClick={onNavigate}>
-        <Icon name="users" />
-        پروفایل
-      </NavLink>
       <NavLink to="/settings" className={linkClass} onClick={onNavigate}>
         <Icon name="settings" />
         تنظیمات
@@ -111,12 +104,12 @@ function Sidebar({ className }: { className?: string }) {
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="grid size-10 place-items-center rounded-2xl bg-ink-900 text-white dark:bg-white/10">
+          <div className="grid size-10 place-items-center rounded-2xl bg-ink-900 text-white dark:bg-midnight-800">
             <Icon name="grid" className="size-5" />
           </div>
           <div className="text-sm font-semibold text-zinc-900 dark:text-white">ویستا</div>
         </div>
-        <div className="text-xs text-zinc-400">v0.1</div>
+        <div className="text-xs text-zinc-400">v1.0</div>
       </div>
 
       <nav className="mt-6">
@@ -124,11 +117,11 @@ function Sidebar({ className }: { className?: string }) {
       </nav>
 
       <div className="mt-6 border-t border-zinc-200 pt-5 dark:border-white/10">
-        <a className="flex items-center gap-3 rounded-2xl px-4 py-3 text-zinc-600 hover:bg-zinc-50 dark:text-zinc-200 dark:hover:bg-white/10" href="#">
+        <a className="flex items-center gap-3 rounded-2xl px-4 py-3 text-zinc-600 hover:bg-zinc-50 dark:text-zinc-200 dark:hover:bg-midnight-700" href="#">
           <Icon name="chat" />
           تالار گفتگو
         </a>
-        <a className="flex items-center gap-3 rounded-2xl px-4 py-3 text-zinc-600 hover:bg-zinc-50 dark:text-zinc-200 dark:hover:bg-white/10" href="#">
+        <a className="flex items-center gap-3 rounded-2xl px-4 py-3 text-zinc-600 hover:bg-zinc-50 dark:text-zinc-200 dark:hover:bg-midnight-700" href="#">
           <Icon name="calendar" />
           به زودی
         </a>
@@ -137,13 +130,13 @@ function Sidebar({ className }: { className?: string }) {
   )
 }
 
-function Topbar({ onOpenSidebar, onOpenRightRail }: { onOpenSidebar: () => void; onOpenRightRail: () => void }) {
+function Topbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
   const { user, logout } = useAuthContext()
   const { isDark, toggle } = useThemeContext()
   const navigate = useNavigate()
 
-  const displayName = user?.name ?? 'کاربر'
-  const avatar = user?.avatar
+  const displayName = user ? `${user.first_name} ${user.last_name}` : 'کاربر'
+  const avatar = user ? `https://api.dicebear.com/9.x/avataaars/svg?seed=${user.username}` : ''
   const [search, setSearch] = useState('')
 
   const goSearch = () => {
@@ -157,18 +150,10 @@ function Topbar({ onOpenSidebar, onOpenRightRail }: { onOpenSidebar: () => void;
         <button
           type="button"
           aria-label="باز کردن منو"
-          className="grid size-11 place-items-center rounded-2xl border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 focus:outline-none focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 dark:focus:ring-white/10 lg:hidden"
+          className="grid size-11 place-items-center rounded-2xl border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 focus:outline-none focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-midnight-800 dark:text-white dark:hover:bg-midnight-700 dark:focus:ring-white/10 lg:hidden"
           onClick={onOpenSidebar}
         >
           <Icon name="menu" />
-        </button>
-        <button
-          type="button"
-          aria-label="دوستان"
-          className="grid size-11 place-items-center rounded-2xl border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 focus:outline-none focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 dark:focus:ring-white/10 xl:hidden"
-          onClick={onOpenRightRail}
-        >
-          <Icon name="users" />
         </button>
       </div>
 
@@ -186,7 +171,7 @@ function Topbar({ onOpenSidebar, onOpenRightRail }: { onOpenSidebar: () => void;
           onKeyDown={(e) => {
             if (e.key === 'Enter') goSearch()
           }}
-          className="w-full rounded-2xl border border-zinc-200 bg-white px-12 py-3 text-sm outline-none placeholder:text-zinc-400 focus:border-lavender-400 focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-white/40 dark:focus:border-white/20 dark:focus:ring-white/10"
+          className="w-full rounded-2xl border border-zinc-200 bg-white px-12 py-3 text-sm outline-none placeholder:text-zinc-400 focus:border-lavender-400 focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-midnight-800 dark:text-white dark:placeholder:text-white/40 dark:focus:border-white/20 dark:focus:ring-white/10"
           placeholder="جستجو در فیلم‌ها..."
           aria-label="جستجو در فیلم‌ها"
         />
@@ -198,23 +183,16 @@ function Topbar({ onOpenSidebar, onOpenRightRail }: { onOpenSidebar: () => void;
         <button
           type="button"
           aria-label="اعلان‌ها"
-          className="hidden lg:grid size-11 place-items-center rounded-2xl border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 focus:outline-none focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-white/5 dark:text-zinc-100 dark:hover:bg-white/10 dark:focus:ring-white/10"
+          className="hidden lg:grid size-11 place-items-center rounded-2xl border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 focus:outline-none focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-midnight-800 dark:text-zinc-100 dark:hover:bg-midnight-700 dark:focus:ring-white/10"
         >
           <Icon name="bell" />
-        </button>
-        <button
-          type="button"
-          aria-label="پیام‌ها"
-          className="hidden lg:grid size-11 place-items-center rounded-2xl border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 focus:outline-none focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-white/5 dark:text-zinc-100 dark:hover:bg-white/10 dark:focus:ring-white/10"
-        >
-          <Icon name="message" />
         </button>
 
         <button
           type="button"
-          onClick={() => navigate('/profile')}
-          className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-right hover:bg-zinc-50 focus:outline-none focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10 dark:focus:ring-white/10"
-          aria-label="رفتن به پروفایل"
+          onClick={() => navigate('/settings')}
+          className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-right hover:bg-zinc-50 focus:outline-none focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-midnight-800 dark:hover:bg-midnight-700 dark:focus:ring-white/10"
+          aria-label="رفتن به تنظیمات"
         >
           {avatar ? (
             <img
@@ -224,7 +202,7 @@ function Topbar({ onOpenSidebar, onOpenRightRail }: { onOpenSidebar: () => void;
               loading="lazy"
             />
           ) : (
-            <div className="size-9 rounded-xl bg-zinc-200 dark:bg-white/10" />
+            <div className="size-9 rounded-xl bg-zinc-200 dark:bg-midnight-800" />
           )}
           <div className="hidden sm:block">
             <div className="text-sm font-semibold text-zinc-900 dark:text-white">{displayName}</div>
@@ -246,49 +224,20 @@ function Topbar({ onOpenSidebar, onOpenRightRail }: { onOpenSidebar: () => void;
   )
 }
 
-function RightRail({ className }: { className?: string }) {
-  const online = useMemo(() => friends, [])
-  return (
-    <aside className={`flex flex-col items-center gap-4 ${className ?? ''}`}>
-      <div className="flex flex-1 flex-col items-center gap-4 rounded-[28px] border border-zinc-200 bg-white/70 py-4 shadow-soft backdrop-blur dark:border-white/10 dark:bg-midnight-850/45 dark:shadow-midnight">
-        {online.map((f) => (
-          <button
-            key={f.name}
-            className="group relative grid size-12 place-items-center rounded-2xl border border-transparent hover:border-lavender-200 focus:outline-none focus:ring-4 focus:ring-lavender-100 dark:hover:border-white/15 dark:focus:ring-white/10"
-            title={f.name}
-            aria-label={f.name}
-          >
-            <img
-              src={f.src}
-              alt={f.name}
-              loading="lazy"
-              className="size-11 rounded-2xl border border-zinc-200 bg-white dark:border-white/10"
-            />
-            <span className="absolute -left-1 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-emerald-500 opacity-0 group-hover:opacity-100" />
-          </button>
-        ))}
-      </div>
-    </aside>
-  )
-}
-
 export function AppShell() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [rightOpen, setRightOpen] = useState(false)
 
   return (
     <div className="min-h-dvh bg-gradient-to-b from-white via-white to-lavender-50 text-zinc-900 dark:from-midnight-950 dark:via-midnight-950 dark:to-midnight-900 dark:text-white">
       <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_10%_10%,rgba(131,86,255,0.12),transparent_45%),radial-gradient(circle_at_80%_30%,rgba(16,24,39,0.08),transparent_55%)] dark:bg-[radial-gradient(circle_at_15%_10%,rgba(34,211,238,0.10),transparent_52%),radial-gradient(circle_at_80%_25%,rgba(131,86,255,0.14),transparent_55%),radial-gradient(circle_at_40%_90%,rgba(96,165,250,0.08),transparent_55%)]" />
       <div className="mx-auto w-full max-w-[1320px] px-4 py-5 sm:px-6 sm:py-7">
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[260px_1fr] xl:grid-cols-[260px_1fr_84px]">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[260px_1fr]">
           <Sidebar className="hidden lg:block" />
 
           <div className="space-y-5">
-            <Topbar onOpenSidebar={() => setSidebarOpen(true)} onOpenRightRail={() => setRightOpen(true)} />
+            <Topbar onOpenSidebar={() => setSidebarOpen(true)} />
             <Outlet />
           </div>
-
-          <RightRail className="hidden xl:flex" />
         </div>
       </div>
 
@@ -301,7 +250,7 @@ export function AppShell() {
             type="button"
             onClick={() => setSidebarOpen(false)}
             aria-label="بستن منو"
-            className="grid size-10 place-items-center rounded-2xl border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
+            className="grid size-10 place-items-center rounded-2xl border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:bg-midnight-800 dark:text-white dark:hover:bg-midnight-700"
           >
             <Icon name="x" />
           </button>
@@ -310,26 +259,6 @@ export function AppShell() {
           <SidebarContent onNavigate={() => setSidebarOpen(false)} />
         </nav>
       </Drawer>
-
-      <Drawer open={rightOpen} onClose={() => setRightOpen(false)} side="right" labelledBy="drawer-friends">
-        <div className="flex items-center justify-between">
-          <div id="drawer-friends" className="text-sm font-semibold text-zinc-900 dark:text-white">
-            دوستان
-          </div>
-          <button
-            type="button"
-            onClick={() => setRightOpen(false)}
-            aria-label="بستن"
-            className="grid size-10 place-items-center rounded-2xl border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
-          >
-            <Icon name="x" />
-          </button>
-        </div>
-        <div className="mt-4">
-          <RightRail />
-        </div>
-      </Drawer>
     </div>
   )
 }
-

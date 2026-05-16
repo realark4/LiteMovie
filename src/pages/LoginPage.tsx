@@ -3,13 +3,16 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Icon } from '../components/Icon'
 import { useAuthContext } from '../auth/AuthContext'
 import { useThemeContext } from '../theme/ThemeContext'
+import { api } from '../api'
 
 export function LoginPage() {
-  const { user, login } = useAuthContext()
+  const { user, setUser } = useAuthContext()
   const { isDark, toggle } = useThemeContext()
   const navigate = useNavigate()
   const location = useLocation() as { state?: { from?: string } }
-  const [email, setEmail] = useState('maryam@example.com')
+  const [email, setEmail] = useState('test@example.com')
+  const [password, setPassword] = useState('123456')
+  const [error, setError] = useState('')
 
   if (user) return <Navigate to={location.state?.from ?? '/'} replace />
 
@@ -50,7 +53,7 @@ export function LoginPage() {
           <div className="p-7 sm:p-10">
             <div className="flex items-center justify-between lg:hidden">
               <div className="flex items-center gap-3">
-                <div className="grid size-10 place-items-center rounded-2xl bg-ink-900 text-white dark:bg-white/10">
+                <div className="grid size-10 place-items-center rounded-2xl bg-ink-900 text-white dark:bg-midnight-800">
                   <Icon name="grid" />
                 </div>
                 <div className="text-sm font-semibold">ویستا</div>
@@ -58,7 +61,7 @@ export function LoginPage() {
               <button
                 type="button"
                 onClick={toggle}
-                className="grid size-11 place-items-center rounded-2xl border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:bg-white/10"
+                className="grid size-11 place-items-center rounded-2xl border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-white/10 dark:bg-midnight-800 dark:text-white dark:hover:bg-midnight-700"
               >
                 <Icon name={isDark ? 'sun' : 'moon'} />
               </button>
@@ -67,26 +70,58 @@ export function LoginPage() {
             <div className="mt-8 lg:mt-0">
               <div className="text-2xl font-extrabold">ورود</div>
               <div className="mt-2 text-sm text-zinc-500 dark:text-white/60">
-                برای تست فقط ایمیل رو وارد کن.
+                ایمیل و رمز عبور خود را وارد کنید (تستی: test@example.com / 123456)
               </div>
             </div>
 
             <form
               className="mt-6 space-y-4"
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault()
-                login(email)
-                navigate(location.state?.from ?? '/', { replace: true })
+                const formData = new URLSearchParams()
+                formData.append('username', email)
+                formData.append('password', password)
+                
+                try {
+                  const res = await api.postForm('/auth/login', formData)
+                  localStorage.setItem('vista.token', res.access_token)
+                  
+                  // Fetch user data immediately
+                  const userData = await api.get('/users/me')
+                  setUser(userData)
+                  
+                  navigate(location.state?.from ?? '/', { replace: true })
+                } catch (err: any) {
+                  setError(err.message || 'ایمیل یا رمز عبور اشتباه است')
+                }
               }}
             >
+              {error && (
+                <div className="rounded-xl bg-red-50 p-3 text-sm text-red-600 dark:bg-red-500/10 dark:text-red-400">
+                  {error}
+                </div>
+              )}
+              
               <label className="block">
                 <span className="text-sm text-zinc-700 dark:text-white/70">ایمیل</span>
                 <input
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="mt-2 w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm outline-none placeholder:text-zinc-400 focus:border-lavender-400 focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-white/40 dark:focus:border-white/20 dark:focus:ring-white/10"
+                  className="mt-2 w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm outline-none placeholder:text-zinc-400 focus:border-lavender-400 focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-midnight-800 dark:text-white dark:placeholder:text-white/40 dark:focus:border-white/20 dark:focus:ring-white/10"
                   placeholder="name@example.com"
                   type="email"
+                  required
+                />
+              </label>
+
+              <label className="block">
+                <span className="text-sm text-zinc-700 dark:text-white/70">رمز عبور</span>
+                <input
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="mt-2 w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-sm outline-none placeholder:text-zinc-400 focus:border-lavender-400 focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-midnight-800 dark:text-white dark:placeholder:text-white/40 dark:focus:border-white/20 dark:focus:ring-white/10"
+                  placeholder="******"
+                  type="password"
                   required
                 />
               </label>
@@ -99,8 +134,11 @@ export function LoginPage() {
               </button>
             </form>
 
-            <div className="mt-6 rounded-2xl border border-zinc-200 bg-white/60 p-4 text-xs text-zinc-500 dark:border-white/10 dark:bg-white/5 dark:text-white/60">
-              نکته: این یک دموی فرانت‌اند است و لاگین واقعی ندارد.
+            <div className="mt-6 text-center text-sm text-zinc-500 dark:text-white/60">
+              حساب کاربری ندارید؟{' '}
+              <a href="/register" onClick={(e) => { e.preventDefault(); navigate('/register'); }} className="font-semibold text-lavender-600 hover:text-lavender-500">
+                ثبت‌نام کنید
+              </a>
             </div>
           </div>
         </div>

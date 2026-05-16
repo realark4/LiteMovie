@@ -16,6 +16,8 @@ export type IconName =
   | 'moon'
   | 'sun'
   | 'x'
+  | 'star'
+  | 'check'
 
 export function Icon({ name, className }: { name: IconName; className?: string }) {
   const common = `size-5 ${className ?? ''}`
@@ -255,6 +257,29 @@ export function Icon({ name, className }: { name: IconName; className?: string }
             stroke="currentColor"
             strokeWidth="1.8"
             strokeLinecap="round"
+          />
+        </svg>
+      )
+    case 'star':
+      return (
+        <svg className={common} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )
+    case 'check':
+      return (
+        <svg className={common} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M5 12l5 5L20 7"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
       )

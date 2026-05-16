@@ -1,11 +1,23 @@
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { continues, friends } from '../data/mock'
-import { movies } from '../data/movies'
+import { continues } from '../data/mock'
 import { Icon } from '../components/Icon'
+import { api } from '../api'
+import { useAuthContext } from '../auth/AuthContext'
 
 export function HomePage() {
-  const hero = movies[0]
+  const { user } = useAuthContext()
+  const navigate = useNavigate()
+  const [hero, setHero] = useState<any>(null)
+  const [movies, setMovies] = useState<any[]>([])
+
+  useEffect(() => {
+    api.get('/movies').then(data => {
+      setMovies(data)
+      if (data.length > 0) setHero(data[0])
+    }).catch(() => {})
+  }, [])
 
   return (
     <motion.div 
@@ -26,21 +38,7 @@ export function HomePage() {
         <div className="relative p-6 sm:p-7">
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:gap-4">
             <div className="max-w-xl">
-              <div className="text-xs text-white/70">۶ نفر از دوستان شما در حال تماشا هستند</div>
-              <div className="mt-2 flex items-center gap-2">
-                <div className="flex -space-x-2 space-x-reverse">
-                  {friends.slice(0, 3).map((f) => (
-                    <img
-                      key={f.name}
-                      src={f.src}
-                      alt={f.name}
-                      loading="lazy"
-                      className="size-7 rounded-full border-2 border-white/70 bg-white/10"
-                    />
-                  ))}
-                </div>
-                <span className="text-xs text-white/70">مشاهده‌ی لیست افراد</span>
-              </div>
+              <div className="text-xs text-white/70">فیلم پیشنهادی ویستا</div>
 
               <h1 className="mt-6 text-3xl font-extrabold tracking-tight sm:text-4xl">
                 {hero?.title ?? 'فیلم ویژه'}
@@ -49,7 +47,7 @@ export function HomePage() {
                 {hero ? `${hero.year} • ${hero.durationMin} دقیقه` : '—'}
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
-                {hero?.genres?.slice(0, 3).map((g) => (
+                {hero?.genres?.split(',').slice(0, 3).map((g: string) => (
                   <span key={g} className="rounded-full bg-white/10 px-3 py-1 text-xs text-white/85 backdrop-blur">
                     {g}
                   </span>
@@ -65,6 +63,7 @@ export function HomePage() {
                 </Link>
                 <button
                   type="button"
+                  onClick={() => !user ? navigate('/login') : alert('به لیست تماشا اضافه شد')}
                   className="grid size-11 place-items-center rounded-2xl bg-white/10 text-white hover:bg-white/15 focus:outline-none focus:ring-4 focus:ring-white/10"
                   aria-label="افزودن"
                 >
@@ -76,15 +75,6 @@ export function HomePage() {
             <div className="flex items-center gap-3">
               <div className="grid size-14 place-items-center rounded-2xl bg-white/10 backdrop-blur">
                 <span className="text-sm font-semibold">{hero ? `${Math.round(hero.rating * 10)}٪` : '—'}</span>
-              </div>
-              <div className="flex items-center gap-2 rounded-2xl bg-white/10 px-3 py-2 backdrop-blur">
-                <img
-                  alt="دوست"
-                  loading="lazy"
-                  className="size-8 rounded-xl border border-white/40"
-                  src={friends[0]?.src}
-                />
-                <div className="text-xs text-white/75">درحال تماشا</div>
               </div>
             </div>
           </div>
@@ -150,4 +140,3 @@ export function HomePage() {
     </motion.div>
   )
 }
-

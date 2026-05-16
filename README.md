@@ -22,9 +22,7 @@
 
 ## 📖 About
 
-**LiteMovie** (ویستا) is a sleek, fully responsive movie browsing UI demo. It showcases a premium design language with OLED-optimized dark mode, glassmorphism effects, fluid animations, and full RTL (Right-to-Left) support for Persian language.
-
-> **Note:** This is a front-end demo. There is no real backend or database — all data is client-side mock data stored in TypeScript modules.
+**LiteMovie** (ویستا) is a sleek, fully responsive movie browsing platform. It features a premium design language with OLED-optimized dark mode, glassmorphism effects, fluid animations, and full RTL (Right-to-Left) support for Persian language. Originally a front-end demo, it is now powered by a **FastAPI backend** with a **SQLite** database, offering real authentication, secure download links, and protected routes.
 
 ---
 
@@ -36,7 +34,7 @@
 | 🎬 **Movie Catalog** | 12 demo movies with poster art, backdrops, ratings, genres, and descriptions. |
 | 🔍 **Live Search** | Real-time search filtering across movie titles with URL query sync. |
 | 🧭 **Multi-Page Routing** | Home, Explore, Movies, Movie Details, Watchlist, Profile, Settings — all SPA routes. |
-| 🔐 **Mock Authentication** | Email-based demo login with auth guards and session persistence. |
+| 🔐 **Real Authentication** | JWT-based authentication with protected API routes and UI route guards. |
 | 🎨 **Responsive Layout** | Sidebar, top bar, and right rail adapt from mobile to ultrawide. Drawer navigation on small screens. |
 | ⚡ **Smooth Animations** | Page transitions, card hover effects, and staggered reveals powered by Framer Motion. |
 | 🪟 **Glassmorphism UI** | Backdrop blur, translucent panels, and layered gradients throughout. |
@@ -47,50 +45,35 @@
 
 ## 🗂 Project Structure
 
-```
 LiteMovie/
+├── backend/
+│   ├── api/                 # FastAPI routers (auth, movies, users)
+│   ├── models/              # SQLite database models
+│   ├── services/            # Business logic and secure download links
+│   ├── main.py              # FastAPI application entry point
+│   ├── database.py          # SQLite database connection
+│   └── init_db.py           # Database seeder script
 ├── public/
-│   ├── favicon.svg              # App icon (lightning bolt)
-│   └── posters/                 # Movie poster & backdrop images
+│   ├── favicon.svg          # App icon (lightning bolt)
+│   └── posters/             # Movie poster & backdrop images
 ├── src/
-│   ├── auth/
-│   │   ├── auth.ts              # Auth hook & demo user data
-│   │   └── AuthContext.tsx       # React context provider
-│   ├── components/
-│   │   ├── Icon.tsx             # SVG icon system (18 icons)
-│   │   ├── Skeleton.tsx         # Loading skeleton components
-│   │   └── ThemeToggle.tsx      # Dark/light toggle button
-│   ├── data/
-│   │   ├── movies.ts            # Movie catalog (12 entries)
-│   │   └── mock.ts              # Friends & continue-watching data
-│   ├── hooks/
-│   │   └── useLocalStorage.ts   # Generic localStorage hook
-│   ├── layout/
-│   │   └── AppShell.tsx         # Main layout: sidebar, topbar, drawers
-│   ├── pages/
-│   │   ├── HomePage.tsx         # Hero banner + continue watching
-│   │   ├── ExplorePage.tsx      # Genre chips + trending + new releases
-│   │   ├── MoviesPage.tsx       # Full catalog with search
-│   │   ├── MovieDetailsPage.tsx # Single movie view + suggestions
-│   │   ├── WatchlistPage.tsx    # Saved movies list
-│   │   ├── ProfilePage.tsx      # User profile & preferences
-│   │   ├── SettingsPage.tsx     # Theme mode toggle
-│   │   └── LoginPage.tsx        # Auth screen
-│   ├── router/
-│   │   └── RequireAuth.tsx      # Protected route wrapper
-│   ├── theme/
-│   │   ├── ThemeContext.tsx      # Theme context provider
-│   │   └── useTheme.ts          # Theme hook (dark/light + persist)
-│   ├── App.tsx                  # Route definitions
-│   ├── main.tsx                 # Entry point
-│   └── index.css                # Global styles + Tailwind imports
-├── index.html                   # HTML shell
-├── tailwind.config.ts           # Custom colors, shadows & dark mode
-├── vite.config.ts               # Vite configuration
-├── tsconfig.json                # TypeScript project references
-├── package.json                 # Dependencies & scripts
-├── LICENSE                      # MIT License
-└── README.md                    # You are here
+│   ├── auth/                # Auth hook & session management
+│   ├── components/          # Common components (Icon, Skeleton)
+│   ├── data/                # Mock static data (where applicable)
+│   ├── hooks/               # Custom hooks
+│   ├── layout/              # Main layout shell
+│   ├── pages/               # React pages
+│   ├── router/              # Protected route wrappers
+│   ├── theme/               # Theme context provider
+│   ├── App.tsx              # Route definitions
+│   ├── main.tsx             # Entry point
+│   └── index.css            # Global styles + Tailwind imports
+├── index.html               # HTML shell
+├── tailwind.config.ts       # Custom colors, shadows & dark mode
+├── vite.config.ts           # Vite configuration
+├── package.json             # Frontend dependencies
+├── requirements.txt         # Python backend dependencies
+└── README.md                # You are here
 ```
 
 ---
@@ -101,6 +84,7 @@ LiteMovie/
 
 - **Node.js** ≥ 18
 - **npm** ≥ 9 (or pnpm / yarn)
+- **Python** ≥ 3.10
 
 ### Installation
 
@@ -109,14 +93,22 @@ LiteMovie/
 git clone https://github.com/realark4/LiteMovie.git
 cd LiteMovie
 
-# 2. Install dependencies
+# 2. Setup the backend
+cd backend
+python -m venv venv
+# Windows: venv\Scripts\activate
+# Linux/Mac: source venv/bin/activate
+pip install -r requirements.txt
+python init_db.py
+uvicorn main:app --reload --port 8000
+# The backend will run on http://localhost:8000
+
+# 3. Setup the frontend (in a new terminal)
+cd ..
 npm install
-
-# 3. Start the dev server
 npm run dev
+# The frontend will run on http://localhost:5173
 ```
-
-The app will be available at **http://localhost:5173**.
 
 ### Build for Production
 
@@ -153,17 +145,9 @@ npm run preview   # Preview the production build locally
 
 ---
 
-## 🔑 Demo Login
+## 🔑 Authentication
 
-The app ships with a pre-authenticated demo user:
-
-| Field | Value |
-|---|---|
-| **Name** | مریم اشوی |
-| **Email** | `maryam@example.com` |
-| **Plan** | Premium |
-
-Simply open the app — you're logged in by default. To test the login flow, click **خروج** (Logout) from the top bar.
+The application supports real user registration and login. You can create a new account or use any accounts generated by the `init_db.py` script. JWT tokens are securely stored and used for accessing protected API endpoints (like fetching movie downloads, watching content, and viewing user profile).
 
 ---
 
@@ -171,14 +155,15 @@ Simply open the app — you're logged in by default. To test the login flow, cli
 
 | Layer | Technology | Version |
 |---|---|---|
+| **Backend** | FastAPI | 0.110+ |
+| **Database** | SQLite + SQLAlchemy | - |
 | **UI Library** | React | 19.x |
-| **Language** | TypeScript | 6.x |
+| **Language** | TypeScript / Python | 6.x / 3.10+ |
 | **Bundler** | Vite | 8.x |
 | **Styling** | Tailwind CSS | 4.x |
 | **Animation** | Framer Motion | 12.x |
 | **Routing** | React Router | 7.x |
 | **Font** | Vazirmatn | 5.x |
-| **Linting** | ESLint | 10.x |
 
 ---
 
@@ -195,13 +180,13 @@ Simply open the app — you're logged in by default. To test the login flow, cli
 
 ## 🗺 Roadmap
 
-- [ ] Backend API integration (TMDB / custom)
-- [ ] Real authentication (JWT / OAuth)
+- [x] Backend API integration (FastAPI)
+- [x] Real authentication (JWT)
 - [ ] Video player with streaming support
 - [ ] User reviews & ratings
 - [ ] Multilingual support (EN / FA)
 - [ ] PWA support & offline mode
-- [ ] Deployment to Vercel / Netlify
+- [ ] Deployment to Vercel / Render
 
 ---
 

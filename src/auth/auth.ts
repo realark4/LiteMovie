@@ -1,38 +1,50 @@
-import { useMemo } from 'react'
-import { useLocalStorageState } from '../hooks/useLocalStorage'
+import { useState, useEffect, useMemo } from 'react'
+import { api } from '../api'
 
 export type User = {
-  id: string
-  name: string
+  id: number
   email: string
-  avatar: string
-}
-
-type AuthState = { user: User | null }
-
-const demoUser: User = {
-  id: 'u1',
-  name: 'مریم اشوی',
-  email: 'maryam@example.com',
-  avatar: 'https://api.dicebear.com/9.x/lorelei/svg?seed=profile',
+  username: string
+  first_name: string
+  last_name: string
+  is_active: boolean
+  subscription_end?: string
 }
 
 export function useAuth() {
-  const [state, setState] = useLocalStorageState<AuthState>('vista.auth', { user: demoUser })
+  const [user, setUser] = useState<User | null>(null)
+  const [loading, setLoading] = useState(true)
 
-  return useMemo(() => {
-    return {
-      user: state.user,
-      login: (email: string) => {
-        setState({
-          user: {
-            ...demoUser,
-            email: email || demoUser.email,
-          },
+  useEffect(() => {
+    const token = localStorage.getItem('vista.token')
+    if (token) {
+      api.get('/api/users/me')
+        .then(data => {
+          setUser(data)
         })
-      },
-      logout: () => setState({ user: null }),
+        .catch(() => {
+          setUser(null)
+          localStorage.removeItem('vista.token')
+        })
+        .finally(() => setLoading(false))
+    } else {
+      setLoading(false)
     }
-  }, [setState, state.user])
-}
 
+    const handleAuthError = () => {
+      setUser(null)
+    }
+    window.addEventListener('auth-error', handleAuthError)
+    return () => window.removeEventListener('auth-error', handleAuthError)
+  }, [])
+
+  return useMemo(() => ({
+    user,
+    loading,
+    setUser,
+    logout: () => {
+      localStorage.removeItem('vista.token')
+      setUser(null)
+    }
+  }), [user, loading])
+}

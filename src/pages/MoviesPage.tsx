@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Icon } from '../components/Icon'
-import { movies } from '../data/movies'
+import { api } from '../api'
 
 function clamp(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n))
@@ -12,12 +12,17 @@ export function MoviesPage() {
   const [params, setParams] = useSearchParams()
   const initialQ = params.get('q') ?? ''
   const [q, setQ] = useState(initialQ)
+  const [movies, setMovies] = useState<any[]>([])
+
+  useEffect(() => {
+    api.get('/movies').then(setMovies).catch(() => {})
+  }, [])
 
   const filtered = useMemo(() => {
     const query = (params.get('q') ?? '').trim().toLowerCase()
     if (!query) return movies
     return movies.filter((m) => m.title.toLowerCase().includes(query))
-  }, [params])
+  }, [params, movies])
 
   const avgRating = useMemo(() => {
     if (!filtered.length) return 0
@@ -65,7 +70,7 @@ export function MoviesPage() {
                   setParams(nextParams, { replace: true })
                 }
               }}
-              className="w-full rounded-2xl border border-zinc-200 bg-white px-12 py-3 text-sm outline-none placeholder:text-zinc-400 focus:border-lavender-400 focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-white/40 dark:focus:border-white/20 dark:focus:ring-white/10"
+              className="w-full rounded-2xl border border-zinc-200 bg-white px-12 py-3 text-sm outline-none placeholder:text-zinc-400 focus:border-lavender-400 focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-midnight-800 dark:text-white dark:placeholder:text-white/40 dark:focus:border-white/20 dark:focus:ring-white/10"
               placeholder="جستجو..."
               aria-label="جستجو"
             />
@@ -105,11 +110,11 @@ export function MoviesPage() {
                   <div>
                     <div className="text-sm font-semibold text-zinc-900 dark:text-white">{m.title}</div>
                     <div className="mt-1 text-xs text-zinc-500 dark:text-white/60">
-                      {m.durationMin} دقیقه • {m.genres.slice(0, 2).join('، ')}
+                      {m.durationMin} دقیقه • {m.genres.split(',').slice(0, 2).join('، ')}
                     </div>
                   </div>
                   <div
-                    className="grid size-10 place-items-center rounded-2xl border border-zinc-200 bg-white text-xs font-extrabold text-zinc-800 dark:border-white/10 dark:bg-white/5 dark:text-white"
+                    className="grid size-10 place-items-center rounded-2xl border border-zinc-200 bg-white text-xs font-extrabold text-zinc-800 dark:border-white/10 dark:bg-midnight-800 dark:text-white"
                     aria-label={`امتیاز ${m.rating}`}
                   >
                     {clamp(m.rating, 0, 10).toFixed(1)}
@@ -121,10 +126,10 @@ export function MoviesPage() {
 
                 <div className="mt-4 flex items-center justify-between">
                   <div className="flex flex-wrap gap-2">
-                    {m.genres.slice(0, 2).map((g) => (
+                    {m.genres.split(',').slice(0, 2).map((g: string) => (
                       <span
                         key={g}
-                        className="rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-zinc-700 dark:border-white/10 dark:bg-white/5 dark:text-white/80"
+                        className="rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-zinc-700 dark:border-white/10 dark:bg-midnight-800 dark:text-white/80"
                       >
                         {g}
                       </span>
