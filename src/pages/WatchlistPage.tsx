@@ -6,7 +6,7 @@ export function WatchlistPage() {
   const [list, setList] = useState<any[]>([])
 
   useEffect(() => {
-    api.get('/movies').then(data => {
+    api.get('/api/movies').then(data => {
       setList(data.slice(0, 6))
     }).catch(() => {})
   }, [])

@@ -83,11 +83,11 @@ export function LoginPage() {
                 formData.append('password', password)
                 
                 try {
-                  const res = await api.postForm('/auth/login', formData)
+                  const res = await api.postForm('/api/auth/login', formData)
                   localStorage.setItem('vista.token', res.access_token)
                   
                   // Fetch user data immediately
-                  const userData = await api.get('/users/me')
+                  const userData = await api.get('/api/users/me')
                   setUser(userData)
                   
                   navigate(location.state?.from ?? '/', { replace: true })

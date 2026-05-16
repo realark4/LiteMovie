@@ -188,10 +188,12 @@ function Topbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
           <Icon name="bell" />
         </button>
 
-        <button
-          type="button"
+        <div
+          role="button"
+          tabIndex={0}
           onClick={() => navigate('/settings')}
-          className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-right hover:bg-zinc-50 focus:outline-none focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-midnight-800 dark:hover:bg-midnight-700 dark:focus:ring-white/10"
+          onKeyDown={(e) => e.key === 'Enter' && navigate('/settings')}
+          className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-right hover:bg-zinc-50 focus:outline-none focus:ring-4 focus:ring-lavender-100 dark:border-white/10 dark:bg-midnight-800 dark:hover:bg-midnight-700 dark:focus:ring-white/10 cursor-pointer"
           aria-label="رفتن به تنظیمات"
         >
           {avatar ? (
@@ -218,7 +220,7 @@ function Topbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
               خروج
             </button>
           </div>
-        </button>
+        </div>
       </div>
     </header>
   )

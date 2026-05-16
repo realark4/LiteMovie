@@ -20,14 +20,14 @@ export function MovieDetailsPage() {
   useEffect(() => {
     setLoading(true)
     Promise.all([
-      api.get(`/movies/${id}`).catch(() => null),
-      api.get('/movies').catch(() => []),
+      api.get(`/api/movies/${id}`).catch(() => null),
+      api.get('/api/movies').catch(() => []),
     ]).then(([m, allMovies]) => {
       setMovie(m)
       if (m) {
         setSimilar(allMovies.filter((x: any) => x.id !== m.id).slice(0, 8))
         if (hasActiveSub) {
-          api.get(`/movies/${m.id}/downloads`).then(setDownloads).catch(() => {})
+          api.get(`/api/downloads/${m.id}`).then(setDownloads).catch(() => {})
         }
       }
       setLoading(false)
